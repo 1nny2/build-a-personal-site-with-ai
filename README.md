@@ -6,6 +6,7 @@
 - styles.css：首屏、双端目录和响应式教程排版。
 - navigation.js：桌面章节高亮和手机顶部目录。入门章的子目录可手动收起或展开。
 - prompts.js：提示词复制和手动复制提示。
+- images.js：在教程内显示高清图片，并在关闭后恢复阅读位置。
 - assets/：成品预览和操作示意图，均为 WebP。文件扩展名与二维码菜单在手机上显示局部图，点击图片可以打开高清版。
 
 进阶版以 WorkBuddy 直接发布为主线，保留 GitHub Pages 作为自行探索入口。「准备素材」说明了如何按《基本骨架》给不同栏目分配素材。优化版保留五种风格提示词和开源组件参考。教程使用 GitHub Pages 发布：[在线阅读](https://1nny2.github.io/build-a-personal-site-with-ai/)。
