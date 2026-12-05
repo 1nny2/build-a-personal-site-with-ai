@@ -40,9 +40,10 @@ p, ul { margin: 0 0 1em; }
 h1 { margin: 0; font: 700 clamp(3rem, 5.65vw, 5rem)/1.13 "Songti SC", "Noto Serif CJK SC", "SimSun", serif; letter-spacing: -.04em; }
 h1[lang="en"] { font-family: Georgia, "Times New Roman", serif; }
 h1 em { color: var(--blue); font-style: normal; }
-.hero-summary { margin-block: 1.35rem 1.7rem; max-width: 28em; font-size: 1.0625rem; }
-.hero-credits { margin: -.55rem 0 1.25rem; font-size: .94rem; color: var(--muted); }
-.hero-credits p { margin: .15rem 0; }
+.hero-summary { margin-block: 1rem 1.5rem; max-width: 28em; font-size: 1.0625rem; }
+.hero-credits { margin-top: 1rem; padding: .18rem 0 .18rem .7rem; border-left: 3px solid var(--panel-edge); color: var(--ink); line-height: 1.5; }
+.hero-credits p { margin: 0; }
+.hero-credits p + p { margin-top: .32rem; }
 .hero-credits strong { color: var(--blue); }
 .primary { display: inline-block; background: #285681; border-radius: .5rem; color: white; padding: .56rem 1.15rem; font-weight: 700; text-decoration: none; }
 .primary:hover { background: #1d456b; color: white; }
