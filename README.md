@@ -5,7 +5,7 @@
 - index.html：课程内容、可复制的提示词和章节导航。
 - styles.css：学术清新风排版和响应式布局。
 - prompts.js：提示词复制和手动复制提示。
-- assets/：文件扩展名、域名搜索、图片压缩和浏览器二维码菜单四张图，均为 WebP。
+- assets/：文件扩展名、域名搜索、图片压缩和浏览器二维码菜单四张图，均为 WebP。正文加载轻量预览，点击图片可以打开高清版。
 
 进阶版以 WorkBuddy 直接发布为主线，保留 GitHub Pages 作为自行探索入口。优化版保留五种风格提示词和开源组件参考。教程使用 GitHub Pages 发布：[在线阅读](https://1nny2.github.io/build-a-personal-site-with-ai/)。
 
