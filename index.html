@@ -140,7 +140,7 @@
 
           <section class="step" aria-labelledby="generate-title">
             <h3 id="generate-title"><span>2</span> 让 AI 根据简历生成网页</h3>
-            <p>选一份提示词，把末尾的占位文字换成你的简历。第一次做网页，可以从单文件 HTML 版开始。有较多作品和视觉素材时，可以选 React + Vite 版。</p>
+            <p>推荐先用<strong>提示词B（React + Vite 作品集版）</strong>。如果你只想先做一个可直接在浏览器打开的单文件网页，可以选提示词A。使用前，把提示词末尾的占位文字换成你的简历。</p>
 
             <p><strong>开始搭建前，建议把这三项分别写成 Word 文档（<code>.docx</code>）并保存留档。</strong> 整理好后，把三个文档一起交给 AI，后续修改时也方便查阅。</p>
             <ul>
@@ -150,22 +150,6 @@
             </ul>
 
             <details class="prompt" open>
-              <summary>提示词A · 单文件 HTML 版</summary>
-              <div class="prompt-body">
-                <pre id="html-prompt">请把我的简历做成一个单页个人网站，交付完整的 index.html。把样式和交互写在同一个文件里，使用原生 HTML、CSS 和 JavaScript，不依赖外部脚本或字体。
-
-页面顶部放姓名、简短介绍和导航。正文依次展示亮点成果、教育背景、实践经历、项目、技能和证书。项目用卡片呈现，放上我实际提供的作品链接。缺少资料的模块可以省略，所有经历和数据以我提供的内容为准。
-
-排版清晰，优先做好电脑端，同时让手机上能正常阅读。可以加入深浅色切换、键盘可操作的标签页和打印样式。
-
-请输出完整 HTML 代码。如果你能访问当前项目文件夹，可以直接创建 index.html。
-
-我的简历：【在这里粘贴简历内容】</pre>
-                <button type="button" data-copy="html-prompt" hidden>复制提示词</button>
-              </div>
-            </details>
-
-            <details class="prompt">
               <summary>提示词B · React + Vite 作品集版</summary>
               <div class="prompt-body">
                 <pre id="react-prompt">根据我的简历，从零搭建一个个人作品集网站。我的身份是视觉设计师／AI 设计师／品牌设计师。
@@ -186,6 +170,22 @@
 
 我的简历：【在这里粘贴简历内容】</pre>
                 <button type="button" data-copy="react-prompt" hidden>复制提示词</button>
+              </div>
+            </details>
+
+            <details class="prompt">
+              <summary>提示词A · 单文件 HTML 版</summary>
+              <div class="prompt-body">
+                <pre id="html-prompt">请把我的简历做成一个单页个人网站，交付完整的 index.html。把样式和交互写在同一个文件里，使用原生 HTML、CSS 和 JavaScript，不依赖外部脚本或字体。
+
+页面顶部放姓名、简短介绍和导航。正文依次展示亮点成果、教育背景、实践经历、项目、技能和证书。项目用卡片呈现，放上我实际提供的作品链接。缺少资料的模块可以省略，所有经历和数据以我提供的内容为准。
+
+排版清晰，优先做好电脑端，同时让手机上能正常阅读。可以加入深浅色切换、键盘可操作的标签页和打印样式。
+
+请输出完整 HTML 代码。如果你能访问当前项目文件夹，可以直接创建 index.html。
+
+我的简历：【在这里粘贴简历内容】</pre>
+                <button type="button" data-copy="html-prompt" hidden>复制提示词</button>
               </div>
             </details>
           </section>
