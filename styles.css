@@ -85,6 +85,7 @@ h1 { margin: 0; font-size: clamp(2.5rem, 5.35vw, 4.35rem); font-weight: 800; lin
 .tool-table thead th:nth-child(2) { width: 27%; }
 .tool-table tbody tr { border-top: 1px solid var(--line); }
 .tool-table td { overflow-wrap: break-word; }
+.tool-table td strong { white-space: nowrap; }
 .tool-table td small { display: block; color: var(--muted); font-size: .875rem; }
 .tool-table td small.recommended { color: var(--blue); font-weight: 700; }
 .concepts { margin: 0; padding: 1rem 1.2rem 1rem 2.35rem; }
