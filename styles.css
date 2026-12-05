@@ -99,13 +99,6 @@ h1 em { color: var(--blue); font-style: normal; }
 .step h3 { margin-top: 0; }
 .advanced-lead, .advanced-reference { color: var(--muted); }
 .advanced-reference { margin-top: .85rem; }
-.step-bookmarks { display: flex; flex-wrap: wrap; gap: .45rem; margin: .65rem 0 1.15rem; }
-.step-bookmarks a { display: inline-block; padding: .34rem .7rem; background: var(--paper); border: 1px solid #acc5d3; border-radius: .4rem; text-decoration: none; font-weight: 700; }
-.step-bookmarks a:hover { background: #e6f3f8; }
-.open-method { margin-bottom: 1rem; }
-.open-method + .open-method { border-top: 1px solid var(--line); padding-top: 1rem; }
-.open-method > h4 { scroll-margin-top: 1rem; }
-.open-method > h4:target { color: var(--blue); }
 .step h4 { color: var(--ink); margin: 0 0 .55rem; font-size: 1.08rem; }
 #advanced .prompt-body p:last-child { margin: 0; }
 #advanced .step ol { padding-left: 1.4rem; }
