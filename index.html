@@ -5,8 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="给零基础同学的个人网站教程。从整理简历、向 AI 提需求，到在浏览器打开自己的第一个网页。">
   <title>Build a Personal Site with AI</title>
-  <link rel="stylesheet" href="styles.css?v=preview-steps">
+  <link rel="stylesheet" href="styles.css?v=responsive-reading">
   <script defer src="prompts.js"></script>
+  <script defer src="navigation.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">跳到正文</a>
@@ -20,35 +21,35 @@
         <a href="#advanced">进阶版</a>
         <a href="#optimize">网站优化</a>
       </nav>
+      <button class="toc-toggle" type="button" aria-controls="page-toc" aria-expanded="false" hidden>目录 <span aria-hidden="true"></span></button>
     </div>
   </header>
 
   <main id="main">
     <section class="hero" id="top" aria-labelledby="page-title">
       <div class="frame hero-inner">
-        <div>
-          <p class="eyebrow">用 AI 搭建个人网站</p>
-          <h1 id="page-title" lang="en">Build a Personal<br><em>Site with AI</em></h1>
+        <div class="hero-copy">
+          <p class="hero-kicker" lang="en">Build a Personal Site with AI</p>
+          <h1 id="page-title">用 AI 搭建<br>个人网站</h1>
+          <p class="hero-summary">从零做出你的个人网页，再学会发布链接、加入作品和优化设计。</p>
+          <a class="primary" href="#create">开始制作 <span aria-hidden="true">↓</span></a>
           <div class="hero-credits">
             <p><strong>分享人：</strong>安徽大学26级电子信息工程1班学委<wbr><span class="presenter-name">倪诺越</span></p>
             <p><strong>参考资料：</strong>张锡峰</p>
           </div>
-          <p class="hero-summary">从零做出你的个人网页，再学会发布链接、加入作品和优化设计。</p>
-          <a class="primary" href="#create">开始制作</a>
         </div>
-        <div class="preview-card">
-          <div class="preview-bar"><span aria-hidden="true"></span><code>index.html</code></div>
-          <div class="preview-body">
-            <p>这一部分的成果</p>
-            <p class="preview-title">你的第一个网页</p>
-            <ul><li>个人介绍</li><li>经历与技能</li><li>作品入口</li></ul>
-          </div>
-        </div>
+        <a class="preview-card" href="https://1nny2.github.io/">
+          <img src="assets/portfolio-preview.webp" alt="倪诺越个人网站首页截图" width="840" height="420">
+          <span class="preview-caption">
+            <span><small>个人作品集</small><strong>查看成品示例</strong></span>
+            <span class="preview-arrow" aria-hidden="true">↗</span>
+          </span>
+        </a>
       </div>
     </section>
 
     <div class="frame lesson">
-      <aside class="toc">
+      <aside class="toc" id="page-toc">
         <nav aria-label="本页目录">
           <p>本页目录</p>
           <a href="#why">为什么做个人网站</a>
@@ -56,15 +57,30 @@
             <li>
               <a href="#beginner">一、最简易版个人网站</a>
               <ul class="toc-branches">
-                <li><a href="#tools">AI工具推荐</a></li>
+                <li><a href="#tools">AI 工具推荐</a></li>
                 <li><a href="#basics">前置概念</a></li>
                 <li><a href="#examples">效果实例</a></li>
                 <li><a href="#create">生成你的网页</a></li>
                 <li><a href="#extras">可选拓展</a></li>
               </ul>
             </li>
-            <li><a href="#advanced">二、进阶版个人网站</a></li>
-            <li><a href="#optimize">三、个人网站优化</a></li>
+            <li>
+              <a href="#advanced">二、进阶版个人网站</a>
+              <ul class="toc-branches">
+                <li><a href="#advanced-faq">常见问题</a></li>
+                <li><a href="#advanced-mobile">移动端适配</a></li>
+                <li><a href="#advanced-media">照片与文件</a></li>
+                <li><a href="#advanced-qr">绑定二维码</a></li>
+                <li><a href="#advanced-github">GitHub 部署</a></li>
+              </ul>
+            </li>
+            <li>
+              <a href="#optimize">三、个人网站优化</a>
+              <ul class="toc-branches">
+                <li><a href="#optimize-style">选择网页风格</a></li>
+                <li><a href="#optimize-components">参考动效和组件</a></li>
+              </ul>
+            </li>
           </ol>
         </nav>
       </aside>
@@ -82,34 +98,34 @@
         <section id="tools" class="section">
           <h2 id="tools-title">AI 工具推荐</h2>
           <div class="tool-table">
-            <table aria-labelledby="tools-title">
-              <thead>
-                <tr>
-                  <th scope="col">类别</th>
-                  <th scope="col">工具</th>
-                  <th scope="col">做网页和发布</th>
+            <table role="table" aria-labelledby="tools-title">
+              <thead role="rowgroup">
+                <tr role="row">
+                  <th scope="col" role="columnheader">类别</th>
+                  <th scope="col" role="columnheader">工具</th>
+                  <th scope="col" role="columnheader">做网页和发布</th>
                 </tr>
               </thead>
-              <tbody>
-                <tr>
-                  <th scope="rowgroup" rowspan="3">国内</th>
-                  <td><strong>WorkBuddy</strong><small>首选</small></td>
-                  <td>制作网页，在工具内一键部署并获取分享链接。</td>
+              <tbody role="rowgroup">
+                <tr role="row">
+                  <th scope="rowgroup" role="rowheader" rowspan="3">国内</th>
+                  <td role="cell"><strong>WorkBuddy</strong><small class="recommended">首选</small></td>
+                  <td role="cell">制作网页，在工具内一键部署并获取分享链接。</td>
                 </tr>
-                <tr>
-                  <td><strong>TRAE</strong><small>次选</small></td>
-                  <td>制作网页，然后把网页文件交给静态托管平台发布。</td>
+                <tr role="row">
+                  <td role="cell"><strong>TRAE</strong><small>次选</small></td>
+                  <td role="cell">制作网页，然后把网页文件交给静态托管平台发布。</td>
                 </tr>
-                <tr>
-                  <td><strong>DeepSeek</strong><small>次选</small></td>
-                  <td>制作网页，然后把网页文件交给静态托管平台发布。</td>
+                <tr role="row">
+                  <td role="cell"><strong>DeepSeek</strong><small>次选</small></td>
+                  <td role="cell">制作网页，然后把网页文件交给静态托管平台发布。</td>
                 </tr>
               </tbody>
-              <tbody>
-                <tr>
-                  <th scope="rowgroup">国外</th>
-                  <td><strong>Codex、Claude Code</strong></td>
-                  <td>需「科学上网」，自行探索。</td>
+              <tbody role="rowgroup">
+                <tr role="row">
+                  <th scope="rowgroup" role="rowheader">国外</th>
+                  <td role="cell"><strong>Codex、Claude Code</strong></td>
+                  <td role="cell">需「科学上网」，自行探索。</td>
                 </tr>
               </tbody>
             </table>
@@ -221,8 +237,8 @@
                 <p>选择单文件 HTML 版时，如果 AI 只给你代码，就新建一个文本文件，粘贴代码后保存为 <code>index.html</code>。确认文件名后，双击用浏览器打开。</p>
                 <p>在 Windows 的文件资源管理器里，先打开「查看 → 显示 → 文件扩展名」，检查文件有没有被保存成 <code>index.html.txt</code>。</p>
                 <figure>
-                  <a href="assets/file-extensions.webp"><img src="assets/file-extensions-preview.webp" width="880" height="552" alt="Windows 文件资源管理器中，通过查看菜单的显示子菜单勾选文件扩展名" loading="lazy" decoding="async"></a>
-                  <figcaption>在文件资源管理器里显示完整文件扩展名。点击图片可放大。</figcaption>
+                  <a href="assets/file-extensions.webp"><picture><source media="(max-width: 36rem)" srcset="assets/file-extensions-detail.webp" width="405" height="630"><img src="assets/file-extensions-preview.webp" width="880" height="552" alt="Windows 文件资源管理器中，通过查看菜单的显示子菜单勾选文件扩展名" loading="lazy" decoding="async"></picture></a>
+                  <figcaption>文件资源管理器 → 查看 → 显示 → 文件扩展名。点击图片放大。</figcaption>
                 </figure>
               </div>
             </details>
@@ -334,8 +350,8 @@
               <li>下载生成的二维码，发出去前用手机扫一次，确认能打开发布后的网页。</li>
             </ol>
             <figure>
-              <a href="assets/browser-qr-menu.webp"><img src="assets/browser-qr-menu-preview.webp" width="1000" height="598" alt="在已发布的 WorkBuddy 网页上点右键，菜单中显示为此页面创建 QR 代码" loading="lazy" decoding="async"></a>
-              <figcaption>浏览器右键菜单里的「为此页面创建 QR 代码」。点击图片可放大。</figcaption>
+              <a href="assets/browser-qr-menu.webp"><picture><source media="(max-width: 36rem)" srcset="assets/browser-qr-menu-detail.webp" width="390" height="270"><img src="assets/browser-qr-menu-preview.webp" width="1000" height="598" alt="在已发布的 WorkBuddy 网页上点右键，菜单中显示为此页面创建 QR 代码" loading="lazy" decoding="async"></picture></a>
+              <figcaption>在网页空白处右键，选择「为此页面创建 QR 代码」。点击图片放大。</figcaption>
             </figure>
           </section>
 
