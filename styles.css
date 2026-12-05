@@ -41,6 +41,9 @@ h1 { margin: 0; font: 700 clamp(3rem, 5.65vw, 5rem)/1.13 "Songti SC", "Noto Seri
 h1[lang="en"] { font-family: Georgia, "Times New Roman", serif; }
 h1 em { color: var(--blue); font-style: normal; }
 .hero-summary { margin-block: 1.35rem 1.7rem; max-width: 28em; font-size: 1.0625rem; }
+.hero-credits { margin: -.55rem 0 1.25rem; font-size: .94rem; color: var(--muted); }
+.hero-credits p { margin: .15rem 0; }
+.hero-credits strong { color: var(--blue); }
 .primary { display: inline-block; background: #285681; border-radius: .5rem; color: white; padding: .56rem 1.15rem; font-weight: 700; text-decoration: none; }
 .primary:hover { background: #1d456b; color: white; }
 .preview-card { background: #fff; border: 1px solid #cddfe5; border-radius: .95rem; box-shadow: 0 1rem 2.5rem #244b5b16; transform: rotate(-2deg); margin: .6rem .25rem; }
