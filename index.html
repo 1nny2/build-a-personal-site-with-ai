@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="给零基础同学的个人网站教程。从整理简历、向 AI 提需求，到在浏览器打开自己的第一个网页。">
   <title>Build a Personal Site with AI</title>
-  <link rel="stylesheet" href="styles.css?v=bookmarks">
+  <link rel="stylesheet" href="styles.css?v=toc">
   <script defer src="prompts.js"></script>
 </head>
 <body>
@@ -14,7 +14,7 @@
     <div class="frame header-inner">
       <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>个人网站教程</a>
       <nav aria-label="页面导航">
-        <a href="#examples">效果示例</a>
+        <a href="#examples">效果实例</a>
         <a href="#create">开始制作</a>
         <a href="#extras">可选拓展</a>
         <a href="#advanced">进阶版</a>
@@ -51,17 +51,24 @@
       <aside class="toc">
         <nav aria-label="本页目录">
           <p>本页目录</p>
-          <a href="#tools">AI 工具推荐</a>
-          <a href="#basics">前置概念</a>
-          <a href="#examples">效果示例</a>
-          <a href="#create">生成你的网页</a>
-          <a href="#extras">可选拓展</a>
-          <a href="#advanced">进阶版个人网站</a>
-          <a href="#optimize">个人网站优化</a>
+          <ol class="toc-chapters">
+            <li>
+              <a href="#beginner">一、最简易版个人网站</a>
+              <ul class="toc-branches">
+                <li><a href="#tools">AI工具推荐</a></li>
+                <li><a href="#basics">前置概念</a></li>
+                <li><a href="#examples">效果实例</a></li>
+                <li><a href="#create">生成你的网页</a></li>
+                <li><a href="#extras">可选拓展</a></li>
+              </ul>
+            </li>
+            <li><a href="#advanced">二、进阶版个人网站</a></li>
+            <li><a href="#optimize">三、个人网站优化</a></li>
+          </ol>
         </nav>
       </aside>
 
-      <article class="content" aria-label="个人网站教程">
+      <article class="content" id="beginner" aria-label="个人网站教程">
         <section id="tools" class="section">
           <h2 id="tools-title">AI 工具推荐</h2>
           <div class="tool-table">
@@ -110,7 +117,7 @@
         </section>
 
         <section id="examples" class="section">
-          <h2>效果示例</h2>
+          <h2>效果实例</h2>
           <div class="examples">
             <a href="https://www.liuhao.online/"><strong>刘浩学长的作品</strong><span>www.liuhao.online</span></a>
             <a href="https://1nny2.github.io/"><strong>我的作品</strong><span>1nny2.github.io</span></a>
@@ -140,7 +147,7 @@
 
           <section class="step" aria-labelledby="generate-title">
             <h3 id="generate-title"><span>2</span> 让 AI 根据简历生成网页</h3>
-            <p>推荐先用<strong>提示词B（React + Vite 作品集版）</strong>。如果你只想先做一个可直接在浏览器打开的单文件网页，可以选提示词A。使用前，把提示词末尾的占位文字换成你的简历。</p>
+            <p>推荐先用<strong>提示词A（React + Vite 作品集版）</strong>。如果你只想先做一个可直接在浏览器打开的单文件网页，可以选提示词B。使用前，把提示词末尾的占位文字换成你的简历。</p>
 
             <p><strong>开始搭建前，建议把这三项分别写成 Word 文档（<code>.docx</code>）并保存留档。</strong> 整理好后，把三个文档一起交给 AI，后续修改时也方便查阅。</p>
             <ul>
@@ -150,7 +157,7 @@
             </ul>
 
             <details class="prompt" open>
-              <summary>提示词B · React + Vite 作品集版</summary>
+              <summary>提示词A · React + Vite 作品集版</summary>
               <div class="prompt-body">
                 <pre id="react-prompt">根据我的简历，从零搭建一个个人作品集网站。我的身份是视觉设计师／AI 设计师／品牌设计师。
 
@@ -174,7 +181,7 @@
             </details>
 
             <details class="prompt">
-              <summary>提示词A · 单文件 HTML 版</summary>
+              <summary>提示词B · 单文件 HTML 版本</summary>
               <div class="prompt-body">
                 <pre id="html-prompt">请把我的简历做成一个单页个人网站，交付完整的 index.html。把样式和交互写在同一个文件里，使用原生 HTML、CSS 和 JavaScript，不依赖外部脚本或字体。
 
@@ -193,15 +200,15 @@
           <section class="step" aria-labelledby="open-title">
             <h3 id="open-title"><span>3</span> 保存并打开网页</h3>
             <nav class="step-bookmarks" aria-label="选择网页版本">
-              <a href="#open-react">提示词B · React + Vite 版</a>
-              <a href="#open-html">提示词A · 单文件 HTML 版</a>
+              <a href="#open-react">提示词A · React + Vite 作品集版</a>
+              <a href="#open-html">提示词B · 单文件 HTML 版本</a>
             </nav>
             <section class="open-method" aria-labelledby="open-react">
-              <h4 id="open-react">提示词B · React + Vite 版</h4>
+              <h4 id="open-react">提示词A · React + Vite 作品集版</h4>
               <p>选择 React + Vite 版时，可以直接让 AI 启动项目，并把本地预览地址给你，再用浏览器打开。</p>
             </section>
             <section class="open-method" aria-labelledby="open-html">
-              <h4 id="open-html">提示词A · 单文件 HTML 版</h4>
+              <h4 id="open-html">提示词B · 单文件 HTML 版本</h4>
               <p>选择单文件 HTML 版时，如果 AI 只给你代码，就新建一个文本文件，粘贴代码后保存为 <code>index.html</code>。确认文件名后，双击用浏览器打开。</p>
               <p>在 Windows 的文件资源管理器里，先打开「查看 → 显示 → 文件扩展名」，检查文件有没有被保存成 <code>index.html.txt</code>。</p>
               <figure>
