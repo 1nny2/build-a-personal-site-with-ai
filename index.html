@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="给零基础同学的个人网站教程。从整理简历、向 AI 提需求，到在浏览器打开自己的第一个网页。">
+  <title>Build a Personal Site with AI</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="prompts.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="frame header-inner">
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>个人网站教程</a>
+      <nav aria-label="页面导航">
+        <a href="#examples">效果示例</a>
+        <a href="#create">开始制作</a>
+        <a href="#extras">可选拓展</a>
+        <a href="#advanced">进阶版</a>
+        <a href="#optimize">网站优化</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="page-title">
+      <div class="frame hero-inner">
+        <div>
+          <p class="eyebrow">用 AI 搭建个人网站</p>
+          <h1 id="page-title" lang="en">Build a Personal<br><em>Site with AI</em></h1>
+          <p class="hero-summary">从零做出你的个人网页，再学会发布链接、加入作品和优化设计。</p>
+          <a class="primary" href="#create">开始制作</a>
+        </div>
+        <div class="preview-card">
+          <div class="preview-bar"><span aria-hidden="true"></span><code>index.html</code></div>
+          <div class="preview-body">
+            <p>这一部分的成果</p>
+            <p class="preview-title">你的第一个网页</p>
+            <ul><li>个人介绍</li><li>经历与技能</li><li>作品入口</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="frame lesson">
+      <aside class="toc">
+        <nav aria-label="本页目录">
+          <p>本页目录</p>
+          <a href="#tools">AI 工具推荐</a>
+          <a href="#basics">前置概念</a>
+          <a href="#examples">效果示例</a>
+          <a href="#create">生成你的网页</a>
+          <a href="#extras">可选拓展</a>
+          <a href="#advanced">进阶版个人网站</a>
+          <a href="#optimize">个人网站优化</a>
+        </nav>
+      </aside>
+
+      <article class="content" aria-label="个人网站教程">
+        <section id="tools" class="section">
+          <h2 id="tools-title">AI 工具推荐</h2>
+          <div class="tool-table">
+            <table aria-labelledby="tools-title">
+              <thead>
+                <tr>
+                  <th scope="col">类别</th>
+                  <th scope="col">工具</th>
+                  <th scope="col">做网页和发布</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="rowgroup" rowspan="3">国内</th>
+                  <td><strong>WorkBuddy</strong><small>首选</small></td>
+                  <td>制作网页，在工具内一键部署并获取分享链接。</td>
+                </tr>
+                <tr>
+                  <td><strong>TRAE</strong><small>次选</small></td>
+                  <td>制作网页，然后把网页文件交给静态托管平台发布。</td>
+                </tr>
+                <tr>
+                  <td><strong>DeepSeek</strong><small>次选</small></td>
+                  <td>制作网页，然后把网页文件交给静态托管平台发布。</td>
+                </tr>
+              </tbody>
+              <tbody>
+                <tr>
+                  <th scope="rowgroup">国外</th>
+                  <td><strong>Codex、Claude Code</strong></td>
+                  <td>需「科学上网」，自行探索。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>选好工具后，准备一份简历或一段个人经历，再用下面的提示词制作网页。</p>
+        </section>
+
+        <section id="basics" class="section">
+          <h2>前置概念</h2>
+          <ul class="concepts">
+            <li>域名：就是网站的地址链接，比如“<a href="https://www.baidu.com/">https://www.baidu.com/</a>”，这就是一个域名。</li>
+            <li>用 WorkBuddy 发布网页后，可以把生成的链接发给同学。具体操作和容易踩的坑，参见<a href="https://www.workbuddy.link/p/UWYXaWSI6vu1vmXjaqcUeu">我的 WorkBuddy 发布实测经验</a>。也可以把自己的 <code>index.html</code> 上传到 GitHub，用 GitHub Pages 托管，再通过发布后的网页链接访问。</li>
+            <li>网站优先适配电脑，手机上的排版可能没有电脑上美观。</li>
+          </ul>
+        </section>
+
+        <section id="examples" class="section">
+          <h2>效果示例</h2>
+          <div class="examples">
+            <a href="https://www.liuhao.online/"><strong>刘浩学长的作品</strong><span>www.liuhao.online</span></a>
+            <a href="https://1nny2.github.io/"><strong>我的作品</strong><span>1nny2.github.io</span></a>
+          </div>
+        </section>
+
+        <section id="create" class="section">
+          <h2>用 AI 生成你的网页</h2>
+
+          <section class="step" aria-labelledby="resume-title">
+            <h3 id="resume-title"><span>1</span> 整理简历内容</h3>
+            <p>使用提示词来优化一下简历，把以下提示词和你的简历文件或文本，输入给 AI（如果简历已比较完善，可跳过 AI 优化简历这一步）。</p>
+            <details class="prompt">
+              <summary>整理简历的提示词</summary>
+              <div class="prompt-body">
+                <pre id="resume-prompt">请根据我提供的资料，整理一份适合放上个人网站的中文简历。
+
+按姓名与公开联系方式、教育背景、技能、项目与实践经历、奖项和证书组织。有实习经历的话，也可以单独列出。
+
+每条项目经历尽量写清楚我做了什么、用了什么方法、有什么结果。只使用我提供的事实和数据，缺少的信息标为【待补】。用简洁的语言，直接输出可以继续用于建站的简历正文。
+
+我的资料：【在这里粘贴简历或经历】</pre>
+                <button type="button" data-copy="resume-prompt" hidden>复制提示词</button>
+              </div>
+            </details>
+          </section>
+
+          <section class="step" aria-labelledby="generate-title">
+            <h3 id="generate-title"><span>2</span> 让 AI 根据简历生成网页</h3>
+            <p>选一份提示词，把末尾的占位文字换成你的简历。第一次做网页，可以从单文件 HTML 版开始。有较多作品和视觉素材时，可以选 React + Vite 版。</p>
+
+            <p><strong>开始搭建前，把这三项一起交给 AI。</strong> 可以分别整理成文件，也可以按下面的顺序写进同一条消息。</p>
+            <ul>
+              <li><strong>《底层逻辑》（提示词）</strong> 写清楚为什么要做这个网站、给谁看，以及希望访客看完能了解什么。</li>
+              <li><strong>《基本骨架》</strong> 列出页面模块和顺序，例如首页、个人介绍、精选项目和联系方式，并标出照片或作品要放在哪里。</li>
+              <li><strong>《参照网站》</strong> 给出你喜欢的网站链接或截图，再指出具体参考哪一处，例如首页的排版或项目卡片的展示方式。</li>
+            </ul>
+
+            <details class="prompt" open>
+              <summary>提示词A · 单文件 HTML 版</summary>
+              <div class="prompt-body">
+                <pre id="html-prompt">请把我的简历做成一个单页个人网站，交付完整的 index.html。把样式和交互写在同一个文件里，使用原生 HTML、CSS 和 JavaScript，不依赖外部脚本或字体。
+
+页面顶部放姓名、简短介绍和导航。正文依次展示亮点成果、教育背景、实践经历、项目、技能和证书。项目用卡片呈现，放上我实际提供的作品链接。缺少资料的模块可以省略，所有经历和数据以我提供的内容为准。
+
+排版清晰，优先做好电脑端，同时让手机上能正常阅读。可以加入深浅色切换、键盘可操作的标签页和打印样式。
+
+请输出完整 HTML 代码。如果你能访问当前项目文件夹，可以直接创建 index.html。
+
+我的简历：【在这里粘贴简历内容】</pre>
+                <button type="button" data-copy="html-prompt" hidden>复制提示词</button>
+              </div>
+            </details>
+
+            <details class="prompt">
+              <summary>提示词B · React + Vite 作品集版</summary>
+              <div class="prompt-body">
+                <pre id="react-prompt">根据我的简历，从零搭建一个个人作品集网站。我的身份是视觉设计师／AI 设计师／品牌设计师。
+
+网站整体采用暗色系，视觉高级、克制，有科技感，避免常见的模板化布局。
+
+页面包含五个模块：
+
+1. 全屏首屏（Hero），包含视频背景、大标题、导航栏和联系按钮。
+2. 个人经历，包含头像或人物图、个人介绍、联系方式和项目数据。
+3. 精选项目，用大卡片展示作品图片。
+4. 个人优势，用卡片展示我的能力。
+5. 底部联系方式，做成整屏收尾页。
+
+请使用 React + Vite 实现，优先适配电脑，内容区域最大宽度约为 1700 px。若我提供了初版文件夹，先查看并参考其中的内容。若当前 AI 工具已安装 Taste Skill，可以用它优化整体视觉。
+
+先完成一个可以运行和预览的基础版本。后续我会继续提供截图和参考网站，再逐步优化。
+
+我的简历：【在这里粘贴简历内容】</pre>
+                <button type="button" data-copy="react-prompt" hidden>复制提示词</button>
+              </div>
+            </details>
+          </section>
+
+          <section class="step" aria-labelledby="open-title">
+            <h3 id="open-title"><span>3</span> 保存并打开网页</h3>
+            <p>选择单文件 HTML 版时，如果 AI 只给你代码，就新建一个文本文件，粘贴代码后保存为 <code>index.html</code>。确认文件名后，双击用浏览器打开。</p>
+            <p>在 Windows 的文件资源管理器里，先打开「查看 → 显示 → 文件扩展名」，检查文件有没有被保存成 <code>index.html.txt</code>。</p>
+            <figure>
+              <a href="assets/file-extensions.webp"><img src="assets/file-extensions.webp" width="1280" height="803" alt="Windows 文件资源管理器中，通过查看菜单的显示子菜单勾选文件扩展名" loading="lazy"></a>
+              <figcaption>在文件资源管理器里显示完整文件扩展名。点击图片可放大。</figcaption>
+            </figure>
+            <p>选择 React + Vite 版时，可以直接让 AI 启动项目，并把本地预览地址给你，再用浏览器打开。</p>
+            <p class="note"><strong>检查结果</strong> 打开首页，确认姓名、介绍和项目链接无误，再点一次作品入口。</p>
+          </section>
+        </section>
+
+        <section id="extras" class="section">
+          <h2>可选拓展</h2>
+          <h3>拓展一 · 自定义网站域名</h3>
+          <p>静态托管平台一般会给网站分配一个默认网址，有些平台还允许修改网址前缀。用平台提供的网址分享网站，可以省去自己购买域名的步骤。</p>
+          <p>如果想用自己的域名，可以先在域名服务商查询和购买，再按服务商和托管平台的要求完成实名认证、备案和域名绑定。可以在<a href="https://www.aliyun.com/">阿里云官网</a>搜索「域名」，价格以实际页面为准。</p>
+          <figure>
+            <a href="assets/custom-domain.webp"><img src="assets/custom-domain.webp" width="1244" height="381" alt="原教程的阿里云截图，在产品目录中搜索域名" loading="lazy"></a>
+            <figcaption>原教程中的域名搜索示意，页面入口以服务商当前界面为准。</figcaption>
+          </figure>
+
+          <h3>拓展二 · 在网站中加入自己的个人照片或作品集</h3>
+          <ol class="concepts">
+            <li>准备你想放进网站的照片或作品图，推荐用 JPG 或 PNG 格式。</li>
+            <li>把图片放到和 <code>index.html</code> 相同的文件夹里。</li>
+            <li>把下面适合你的提示词发给 AI，请它修改网页代码。替换其中的文件名，改完后在浏览器里打开网页，检查图片是否显示。</li>
+          </ol>
+          <details class="prompt">
+            <summary>添加个人照片的提示词</summary>
+            <div class="prompt-body">
+              <pre id="photo-prompt">请在我的单文件网页里加一张个人照片。图片叫 photo.jpg，已经放在和 index.html 相同的文件夹里。请把照片放在个人介绍附近。</pre>
+              <button type="button" data-copy="photo-prompt" hidden>复制提示词</button>
+            </div>
+          </details>
+          <details class="prompt">
+            <summary>添加作品集图片的提示词</summary>
+            <div class="prompt-body">
+              <pre id="gallery-prompt">请在我的单文件网页里加一组作品图片。图片叫 work-1.jpg、work-2.jpg，都放在和 index.html 相同的文件夹里。请把它们放进作品集模块。</pre>
+              <button type="button" data-copy="gallery-prompt" hidden>复制提示词</button>
+            </div>
+          </details>
+        </section>
+
+        <section id="advanced" class="section" aria-labelledby="advanced-title">
+          <h2 id="advanced-title">进阶版个人网站</h2>
+          <p class="advanced-lead">有了第一版网页，就可以加入自己的照片、证书和作品，再用 WorkBuddy 发布一个能发给同学的链接。</p>
+          <ol class="concepts">
+            <li><strong>准备素材。</strong> 选好头像、作品图、竞赛证书或实习证明，标明每份素材要放在哪儿。</li>
+            <li><strong>完善网页。</strong> 让 WorkBuddy 把素材加到对应位置，再检查浏览器里的桌面和手机排版。</li>
+            <li><strong>发布网页。</strong> 在 HTML 页面打开分享面板，选择「发布」并开启「发布为网站」，复制生成的链接。</li>
+            <li><strong>验证再分享。</strong> 用无痕窗口或另一台设备打开网址，确认页面能加载，图片和作品入口都正常。</li>
+          </ol>
+          <p class="advanced-reference">如果遇到预览链接发不出去，参见<a href="https://www.workbuddy.link/p/UWYXaWSI6vu1vmXjaqcUeu">我的 WorkBuddy 发布实测经验</a>。</p>
+
+          <h3 id="advanced-faq">高频问题统一回复</h3>
+          <details class="prompt">
+            <summary>为什么双击 HTML 文件打开的是记事本？</summary>
+            <div class="prompt-body"><p>在 Windows 文件资源管理器中显示「文件扩展名」，确认文件名是 <code>index.html</code>。如果末尾多了 <code>.txt</code>，先去掉，再用浏览器打开。</p></div>
+          </details>
+          <details class="prompt">
+            <summary>为什么我能预览，别人却打不开？</summary>
+            <div class="prompt-body"><p>请在 WorkBuddy 的「发布」页签复制公开发布地址。分享前可以用无痕窗口验证，或请一位同学用手机打开。打算发微信的话，也在微信里实际点开一次。</p></div>
+          </details>
+
+          <h3 id="advanced-features">进阶功能教学</h3>
+
+          <section class="step" aria-labelledby="advanced-mobile">
+            <h4 id="advanced-mobile">3.1 移动端适配</h4>
+            <p>在原来的建站提示词里补充手机端要求。页面出来后，用手机检查导航、正文和作品入口。</p>
+            <details class="prompt">
+              <summary>移动端适配提示词</summary>
+              <div class="prompt-body">
+                <pre id="mobile-prompt">请给现有网页做响应式适配。手机上把并排的卡片改成单列，让正文能直接阅读、按钮容易点击，页面不要横向滚动。保留桌面端布局。修改后用手机宽度预览，检查标题换行、导航、图片和作品入口。</pre>
+                <button type="button" data-copy="mobile-prompt" hidden>复制提示词</button>
+              </div>
+            </details>
+          </section>
+
+          <section class="step" aria-labelledby="advanced-media">
+            <h4 id="advanced-media">3.2 上传个人照片／文件</h4>
+            <ol>
+              <li>把要展示的照片、证书和文档放到网站项目里。单文件 HTML 版可以把它们放在和 <code>index.html</code> 同一个文件夹里。</li>
+              <li>给每份素材取一个易辨认的文件名，并告诉 AI 它是什么、应该放在哪个位置。</li>
+              <li>图片太大时先压缩，可以尝试把单张图片控制在 1 MB 以内，再核对证书小字和作品细节是否清晰。</li>
+            </ol>
+            <p>推荐使用 <a href="https://www.iloveimg.com/zh-cn/compress-image"><strong>iLoveIMG 免费在线图片压缩</strong></a>，也可以让能处理本地文件的 AI 帮你压缩。</p>
+            <figure>
+              <a href="assets/image-compression.webp"><img src="assets/image-compression.webp" width="1280" height="508" alt="参考教程中的 iLoveIMG 图片压缩工具页面" loading="lazy"></a>
+              <figcaption>参考教程中的图片压缩工具示意。</figcaption>
+            </figure>
+            <details class="prompt">
+              <summary>让 AI 压缩图片的提示词</summary>
+              <div class="prompt-body">
+                <pre id="compression-prompt">请把这几张图片压缩到每张 1 MB 以内，尽量保留清晰度。另存为新文件，并告诉我压缩前后的大小。如果有图片压到 1 MB 以下会影响细节，请说明是哪一张。</pre>
+                <button type="button" data-copy="compression-prompt" hidden>复制提示词</button>
+              </div>
+            </details>
+            <details class="prompt">
+              <summary>把照片和文件加到网页的提示词</summary>
+              <div class="prompt-body">
+                <pre id="advanced-media-prompt">请修改我的网页。把 logo.jpg 放到个人介绍旁，当作头像。把 work-1.jpg 放到作品集，当作第一张作品图。把 certificate.pdf 做成一个可点击的证书链接。文件都在当前网页项目里，请引用对应的文件名。改完后预览页面，检查图片和文件链接。</pre>
+                <button type="button" data-copy="advanced-media-prompt" hidden>复制提示词</button>
+              </div>
+            </details>
+          </section>
+
+          <section class="step" aria-labelledby="advanced-qr">
+            <h4 id="advanced-qr">3.3 网址绑定二维码</h4>
+            <p>把发布后的网站网址做成二维码，别人扫一扫就能访问你的网页。</p>
+            <ol>
+              <li>在浏览器中打开已经发布的网页。</li>
+              <li>在网页空白处点右键，选择「为此页面创建 QR 代码」。</li>
+              <li>下载生成的二维码，发出去前用手机扫一次，确认能打开发布后的网页。</li>
+            </ol>
+            <figure>
+              <a href="assets/browser-qr-menu.webp"><img src="assets/browser-qr-menu.webp" width="1600" height="957" alt="在已发布的 WorkBuddy 网页上点右键，菜单中显示为此页面创建 QR 代码" loading="lazy"></a>
+              <figcaption>浏览器右键菜单里的「为此页面创建 QR 代码」。点击图片可放大。</figcaption>
+            </figure>
+          </section>
+
+          <section class="step" aria-labelledby="advanced-github">
+            <h4 id="advanced-github">3.4 GitHub 部署（可以实现在微信直接打开，但是平台不稳定，有时需要科学上网——自行探索）</h4>
+            <p>如果想了解这条发布路线，可以查看 <a href="https://docs.github.com/zh/pages/getting-started-with-github-pages/creating-a-github-pages-site">GitHub Pages 的创建说明</a>。微信能否打开，以实际测试为准。</p>
+          </section>
+        </section>
+
+        <section id="optimize" class="section" aria-labelledby="optimize-title">
+          <h2 id="optimize-title">个人网站优化</h2>
+          <p class="advanced-lead">网页已经可以打开和分享后，可以选一种风格调整整体排版，也可以只改一个按钮或一处动效。</p>
+
+          <section class="step" aria-labelledby="optimize-style">
+            <h3 id="optimize-style">方法一 · 选一种网页风格</h3>
+            <p>打开现有项目，挑一份提示词发给 AI。先选一种风格做第一轮修改，再预览页面，确认内容和作品链接都正常。</p>
+            <details class="prompt">
+              <summary>现代科技 · 暗色毛玻璃</summary>
+              <div class="prompt-body">
+                <p class="style-fit">适合展示理工科项目、技术栈和实验成果。</p>
+                <pre id="style-dark-prompt">请把当前个人网站调整为暗色毛玻璃风格，保留原有文字、经历、图片、链接和功能。
+
+页面用深蓝黑底色，边角可加低透明度的青蓝和靛蓝光晕。内容卡片用半透明深色底、细亮边框和适度模糊。主标题用亮色，副标题用青色，正文用容易阅读的冷灰色。
+
+突出已有的成果数字。经历用时间轴，作品用卡片，技术栈可以用标签展示。按钮悬停时加一点光效，保留原有的邮箱复制反馈。
+
+请检查桌面和手机排版，窄屏用单列卡片。即使浏览器不支持背景模糊，也要能清楚阅读。</pre>
+                <button type="button" data-copy="style-dark-prompt" hidden>复制提示词</button>
+              </div>
+            </details>
+            <details class="prompt">
+              <summary>极简排版 · 简历风</summary>
+              <div class="prompt-body">
+                <p class="style-fit">适合突出教育背景、实践经历和项目成果。</p>
+                <pre id="style-minimal-prompt">请把现有个人网站改成清晰、克制的极简简历风格，保留文字、数据、图片区块和链接。
+
+用黑白灰配色、细边框和充足留白。首屏突出姓名和方向，把联系入口放在容易找到的位置。经历区排成简洁的时间轴，项目区用带细边框的卡片展示。
+
+链接悬停时只做轻微变化。为打印或另存为 PDF 补充样式，隐藏导航和交互按钮，同时保留简历正文。请分别预览手机、桌面和打印效果。</pre>
+                <button type="button" data-copy="style-minimal-prompt" hidden>复制提示词</button>
+              </div>
+            </details>
+            <details class="prompt">
+              <summary>动态交互 · 滚动叙事</summary>
+              <div class="prompt-body">
+                <p class="style-fit">适合按顺序讲述成长经历，或展示有多个阶段的项目。</p>
+                <pre id="style-story-prompt">请把当前个人主页调整成滚动叙事风格，保留所有文案、图片和项目链接。
+
+顶部加一条阅读进度条，首屏可以让几个真实的身份关键词依次打字出现。经历和作品进入可视区域时，用简短的上浮或淡入动效。需要反馈的按钮可以加轻量动画。
+
+优先使用 CSS 和原生 JavaScript。脚本没加载时，正文仍要显示。开启减少动态效果时，用静态展示替代动画。请检查手机滚动和项目入口。</pre>
+                <button type="button" data-copy="style-story-prompt" hidden>复制提示词</button>
+              </div>
+            </details>
+            <details class="prompt">
+              <summary>波普复古 · 新丑风</summary>
+              <div class="prompt-body">
+                <p class="style-fit">适合风格鲜明的设计、艺术和创意作品集。</p>
+                <pre id="style-pop-prompt">请给现有作品集换成波普复古的新丑风，保留原有文案、图片、数据与链接。
+
+用米白底、粗体标题、黑色实线边框和有明确偏移的实色阴影。从薄荷绿、亮黄、紫色或天蓝中选几种强调色，用在标题标签和主按钮上。少量标签可以做成微微倾斜的贴纸效果。
+
+按钮按下时向右下轻移，阴影同步缩小。请用手机宽度检查卡片和阴影，避免超出屏幕。</pre>
+                <button type="button" data-copy="style-pop-prompt" hidden>复制提示词</button>
+              </div>
+            </details>
+            <details class="prompt">
+              <summary>数字空间 · Bento 网格与 3D 卡片</summary>
+              <div class="prompt-body">
+                <p class="style-fit">适合同时展示作品、技能和成果数据的综合作品集。</p>
+                <pre id="style-bento-prompt">请把现有网页改成 Bento 网格与轻量 3D 卡片风格，保留已有文字、数据、图片和链接。
+
+桌面用不等宽的卡片网格。个人简介和主打项目用大卡片，技能和成果数据用小卡片，经历可占一整行。不同卡片之间保持间距和对齐。
+
+鼠标悬停时可以加入轻微倾斜和柔和反光。触摸设备和开启减少动态效果的设备使用静态卡片。请检查手机上的单列布局，以及用键盘访问卡片链接的顺序。</pre>
+                <button type="button" data-copy="style-bento-prompt" hidden>复制提示词</button>
+              </div>
+            </details>
+            <p class="advanced-reference">想看波普复古风格的成品，可以参考<a href="https://pcnndn99pt5w.feishu.cn/wiki/NCFHwm9oUiAw26kZIuecR3T7nMd#I4Fxdf52OoqEPaxwWW5cXj8un2X">原课件里的新丑风示例</a>。</p>
+          </section>
+
+          <section class="step" aria-labelledby="optimize-components">
+            <h3 id="optimize-components">方法二 · 参考动效和开源组件</h3>
+            <p>找到喜欢的例子后，给 AI 一张截图、一个链接，或一段许可允许使用的代码，并说清楚想改页面的哪一处。</p>
+            <h4>找按钮、卡片和动效参考</h4>
+            <ul>
+              <li><a href="https://uiverse.io/">Uiverse</a> 提供按钮、标签、卡片等独立组件，适合先改一小处。</li>
+              <li><a href="https://tympanus.net/codrops/">Codrops</a> 可以找滚动效果、页面过渡和导航交互的案例及教程。</li>
+              <li><a href="https://motionsites.com/">MotionSites</a> 和 <a href="https://godly.website/">Godly</a> 可用来找网页视觉参考。选中一个效果后，说明你想借鉴的是布局、配色还是动效。</li>
+            </ul>
+            <h4>找可参考的模板和动画库</h4>
+            <ul>
+              <li><a href="https://github.com/StartBootstrap/startbootstrap-resume">Start Bootstrap Resume</a> 有单页简历的模块安排，可以参考导航、教育背景和经历的组织方式。</li>
+              <li><a href="https://threejs.org/examples/">Three.js 官方示例</a> 可以找 3D 背景和空间交互思路。</li>
+              <li><a href="https://animate.style/">Animate.css</a> 和 <a href="https://github.com/miniMAC/magic">Magic CSS</a> 都提供现成的 CSS 动画，可用在卡片、文字或按钮上。</li>
+            </ul>
+            <details class="prompt">
+              <summary>只优化一个组件的提示词</summary>
+              <div class="prompt-body">
+                <pre id="component-prompt">请参考我附上的截图，只调整首页「联系我」按钮的样式。保留原来的文字、链接和点击行为。电脑上加上轻微的悬停效果，手机上让按钮易于点击。改完请打开预览，分别检查桌面和手机宽度下的显示，再点一次按钮确认链接有效。
+
+参考链接或截图：【在这里附上参考】</pre>
+                <button type="button" data-copy="component-prompt" hidden>复制提示词</button>
+              </div>
+            </details>
+          </section>
+        </section>
+
+        <footer class="article-footer">
+          <a href="https://pcnndn99pt5w.feishu.cn/wiki/Q9g2wPER2i2duPkEfCtcprpbnZf">参考课件《最简易版个人网站》</a>
+          <a href="https://pcnndn99pt5w.feishu.cn/wiki/IcLbwAyYwixX4EkYzPxc0dpunpd">参考课件《进阶版个人网站》</a>
+          <a href="https://pcnndn99pt5w.feishu.cn/wiki/NCFHwm9oUiAw26kZIuecR3T7nMd">参考课件《个人网站优化》</a>
+          <a href="#top">回到顶部</a>
+        </footer>
+      </article>
+    </div>
+    <div id="copy-status" class="copy-status" role="status" hidden></div>
+  </main>
+</body>
+</html>
