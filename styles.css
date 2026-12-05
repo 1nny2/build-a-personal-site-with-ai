@@ -56,12 +56,15 @@ h1 { margin: 0; font-size: clamp(2.5rem, 5.35vw, 4.35rem); font-weight: 800; lin
 .lesson { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: clamp(1.75rem, 5vw, 5rem); align-items: start; padding-block: 3.5rem 4rem; }
 .toc { position: sticky; top: 1.5rem; max-height: calc(100vh - 3rem); overflow: auto; border-left: 1px solid var(--line); padding: .15rem .2rem .15rem 0; }
 .toc p { color: var(--ink); font-weight: 700; margin: 0 0 .55rem .75rem; }
-.toc a { display: block; padding: .22rem .65rem; border-left: 2px solid transparent; }
-.toc a[aria-current="location"] { color: var(--blue); border-left-color: var(--blue); background: #e9f2f8; font-weight: 700; }
+.toc a { display: block; }
+.toc a, .toc summary { padding: .22rem .65rem; border-left: 2px solid transparent; }
+.toc summary { cursor: pointer; }
+.toc summary:hover { color: var(--blue); text-decoration: underline; }
+.toc a[aria-current="location"], .toc details:not([open]):has([aria-current="location"]) > summary { color: var(--blue); border-left-color: var(--blue); background: #e9f2f8; font-weight: 700; }
 .toc-toggle { display: none; }
 .toc-chapters, .toc-branches { list-style: none; margin: 0; padding: 0; }
 .toc-chapters > li + li { margin-top: .38rem; }
-.toc-chapters > li > a { color: var(--ink); font-weight: 700; }
+.toc-chapters > li > a, .toc summary { color: var(--ink); font-weight: 700; }
 .toc-branches { border-left: 1px solid #b6d1dc; margin: .2rem 0 .55rem .75rem; padding-left: .4rem; }
 .content [id], .content[id] { scroll-margin-top: 1.25rem; }
 .section { scroll-margin-top: 1.25rem; padding-bottom: 2.25rem; margin-bottom: 2.3rem; border-bottom: 1px solid var(--line); }
@@ -130,6 +133,7 @@ figcaption { margin: .4rem 0 0; color: var(--muted); font-size: .9rem; }
   .toc-ready .toc { position: fixed; z-index: 2; top: calc(var(--mobile-header) + .45rem); right: max(1rem, calc((100% - 72rem) / 2)); width: min(22rem, calc(100% - 2rem)); max-height: calc(100dvh - var(--mobile-header) - 1.5rem); overscroll-behavior: contain; padding: .65rem .5rem; border: 1px solid #bfced8; border-radius: .65rem; background: var(--paper); box-shadow: 0 .8rem 2rem #244b5b25; }
   .toc-ready .toc:not(.is-open) { display: none; }
   .toc-ready .toc a { min-height: 44px; display: flex; align-items: center; }
+  .toc-ready .toc summary { padding-block: .5rem; }
   .toc-ready .content [id], .toc-ready .content[id], .toc-ready :is(#top, #main) { scroll-margin-top: calc(var(--mobile-header) + .75rem); }
 }
 @media (max-width: 36rem) {

@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="给零基础同学的个人网站教程。从整理简历、向 AI 提需求，到在浏览器打开自己的第一个网页。">
   <title>Build a Personal Site with AI</title>
-  <link rel="stylesheet" href="styles.css?v=responsive-reading">
+  <link rel="stylesheet" href="styles.css?v=chapter-toggle">
   <script defer src="prompts.js"></script>
-  <script defer src="navigation.js"></script>
+  <script defer src="navigation.js?v=chapter-toggle"></script>
 </head>
 <body>
   <a class="skip" href="#main">跳到正文</a>
@@ -55,14 +55,16 @@
           <a href="#why">为什么做个人网站</a>
           <ol class="toc-chapters">
             <li>
-              <a href="#beginner">一、最简易版个人网站</a>
-              <ul class="toc-branches">
-                <li><a href="#tools">AI 工具推荐</a></li>
-                <li><a href="#basics">前置概念</a></li>
-                <li><a href="#examples">效果实例</a></li>
-                <li><a href="#create">生成你的网页</a></li>
-                <li><a href="#extras">可选拓展</a></li>
-              </ul>
+              <details open>
+                <summary>一、最简易版个人网站</summary>
+                <ul class="toc-branches">
+                  <li><a href="#tools">AI 工具推荐</a></li>
+                  <li><a href="#basics">前置概念</a></li>
+                  <li><a href="#examples">效果实例</a></li>
+                  <li><a href="#create">生成你的网页</a></li>
+                  <li><a href="#extras">可选拓展</a></li>
+                </ul>
+              </details>
             </li>
             <li>
               <a href="#advanced">二、进阶版个人网站</a>

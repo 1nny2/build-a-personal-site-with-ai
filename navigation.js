@@ -2,11 +2,8 @@ const toc = document.getElementById("page-toc");
 const toggle = document.querySelector(".toc-toggle");
 const mobile = window.matchMedia("(max-width: 52rem)");
 const links = [...toc.querySelectorAll("a")];
-const branches = [...toc.querySelectorAll(".toc-branches")];
-const beginner = links.find(link => link.hash === "#beginner");
-const headings = links
-  .filter(link => link !== beginner)
-  .map(link => ({ link, target: document.querySelector(link.hash) }));
+const branches = [...toc.querySelectorAll(".toc-chapters > li > .toc-branches")];
+const headings = links.map(link => ({ link, target: document.querySelector(link.hash) }));
 let current = null;
 let frame;
 
@@ -23,8 +20,7 @@ function updateCurrent() {
   current = next;
   current?.setAttribute("aria-current", "location");
   for (const branch of branches) {
-    branch.hidden = !branch.parentElement.contains(current ?? beginner) &&
-      !(branch.parentElement.contains(beginner) && current?.hash === "#why");
+    branch.hidden = !branch.parentElement.contains(current ?? null);
   }
 }
 
@@ -44,7 +40,10 @@ function setOpen(open) {
 toggle.addEventListener("click", () => {
   const open = !toc.classList.contains("is-open");
   setOpen(open);
-  if (open) (current ?? links[0]).focus();
+  if (open) {
+    const collapsedChapter = current?.closest("details:not([open])");
+    (collapsedChapter?.querySelector("summary") ?? current ?? links[0]).focus();
+  }
 });
 
 toc.addEventListener("click", event => {
